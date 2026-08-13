@@ -1,0 +1,12 @@
+# 라이브러리 버전 카탈로그.
+#
+# Kotlin 버전은 여기에 없다. 의도적이다.
+# 플러그인 버전은 settings.gradle.kts의 pluginManagement에서 -P로 스위칭해야 하는데,
+# 버전 카탈로그의 [plugins] 항목은 그 스위칭을 표현할 수 없다.
+# → Kotlin 버전은 gradle.properties의 kotlinVersion이 SSOT다.
+
+[versions]
+jakarta-persistence = "3.2.0"
+
+[libraries]
+jakarta-persistence-api = { module = "jakarta.persistence:jakarta.persistence-api", version.ref = "jakarta-persistence" }
