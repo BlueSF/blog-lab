@@ -6,7 +6,7 @@
 
 | 번호 | 주제 | 글 | 모듈 | 핵심 주장 |
 | ---- | ---- | -- | ---- | --------- |
-| 001 | Kotlin JPA 엔티티의 `final` | (발행 예정) | [`001-jpa-entity-final`](001-jpa-entity-final/) | `@Entity`는 no-arg 생성자를 합성하지만, `final` 해제는 Kotlin 2.3.20부터다 |
+| 001 | Kotlin JPA 엔티티의 `final` | (발행 예정) | [`001-jpa-entity-final`](./001-jpa-entity-final) | `@Entity`는 no-arg 생성자를 합성하지만, `final` 해제는 Kotlin 2.3.20부터다 |
 
 ## 실행
 
@@ -49,7 +49,7 @@ blog-lab/
 2. `settings.gradle.kts`의 `include(...)`에 한 줄 추가한다.
 3. 모듈 `README.md`에 **검증하려는 주장을 먼저 한 문단으로** 쓴다.
 4. `verify.sh`를 쓰고, 실제 실행 출력을 모듈 README에 붙인다.
-5. 위 목차 표에 행을 하나 추가한다.
+5. 위 목차 표에 행을 하나 추가한다. 모듈 링크는 상대경로(`./NNN-slug`)로 쓴다.
 
 ## 원칙
 
