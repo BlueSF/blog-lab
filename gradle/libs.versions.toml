@@ -7,6 +7,12 @@
 
 [versions]
 jakarta-persistence = "3.2.0"
+# 002는 JPA 3.1 세대(Hibernate 6.6)로 고정한다. orm.xml / persistence.xml에 적은 스키마 버전과 맞물려 있으므로
+# 여기를 올리면 두 XML의 version 속성도 같이 봐야 한다.
+hibernate = "6.6.0.Final"
+h2 = "2.3.232"
 
 [libraries]
 jakarta-persistence-api = { module = "jakarta.persistence:jakarta.persistence-api", version.ref = "jakarta-persistence" }
+hibernate-core = { module = "org.hibernate.orm:hibernate-core", version.ref = "hibernate" }
+h2 = { module = "com.h2database:h2", version.ref = "h2" }

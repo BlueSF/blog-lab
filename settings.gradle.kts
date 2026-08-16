@@ -26,3 +26,5 @@ rootProject.name = "blog-lab"
 
 // 모듈은 NNN-slug 형식. 글이 발행될 때마다 한 줄씩 추가된다.
 include("001-jpa-entity-final")
+include("002-java-entity-xml-only")
+include("003-metadata-complete")

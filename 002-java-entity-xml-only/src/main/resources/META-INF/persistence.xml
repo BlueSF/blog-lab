@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  exclude-unlisted-classes를 true로 둔 것이 이 검증의 핵심 장치다.
+  클래스패스 스캔을 꺼 버리므로, Order가 엔티티로 잡히는 경로는 orm.xml 하나뿐이다.
+  스캔이 켜져 있으면 "어노테이션 덕에 잡힌 것 아니냐"는 반론을 배제할 수 없다.
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+
+    <persistence-unit name="xml-only" transaction-type="RESOURCE_LOCAL">
+        <mapping-file>META-INF/orm.xml</mapping-file>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:xmlonly;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- create가 아니라 validate라면 매핑이 조금만 어긋나도 기동에서 걸린다.
+                 여기서는 스키마를 만들어야 하므로 create-drop을 쓴다. -->
+            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
+            <property name="hibernate.show_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>
