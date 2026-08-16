@@ -135,5 +135,4 @@ Hibernate의 런타임 프록시는 엔티티를 상속해서 만든다. 그래�
 
 ## 원본 글
 
-<!-- TODO: 발행 후 링크 교체 -->
-- (발행 예정)
+- [Kotlin에서 @Entity는 지울 수 없다](https://bluesocket.dev/posts/kotlin-entity-cannot-be-removed/)
