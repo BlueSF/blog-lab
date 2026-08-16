@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  시나리오 C · metadata-complete="true" + XML에 <transient> 있음
+
+  B와 다른 것은 <transient name="cachedId"/> 한 줄뿐이다.
+  어노테이션이 무시되더라도 XML이 같은 선언을 갖고 있으므로 매핑이 완전하다.
+  → 기동 성공이 기대값이다.
+
+  즉 metadata-complete는 "XML이 이미 완전할 때" 켤 수 있는 스위치다.
+  B와 C의 차이가 그 조건을 보여준다.
+-->
+<entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence/orm
+                                     https://jakarta.ee/xml/ns/persistence/orm/orm_3_1.xsd"
+                 version="3.1">
+
+    <entity class="lab.jpa.metacomplete.Order" access="FIELD" metadata-complete="true">
+        <table name="orders"/>
+        <attributes>
+            <id name="id"/>
+            <basic name="userId">
+                <column name="user_id" nullable="false"/>
+            </basic>
+            <transient name="cachedId"/>
+        </attributes>
+    </entity>
+
+</entity-mappings>

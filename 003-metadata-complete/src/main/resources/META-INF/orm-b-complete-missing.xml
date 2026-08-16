@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  시나리오 B · metadata-complete="true" + XML에 <transient> 없음
+
+  A와 다른 것은 metadata-complete 속성 하나뿐이다.
+  이 스위치가 켜지면 클래스의 @Transient가 무시되고, XML에도 그 선언이 없으므로
+  cachedId를 선언할 곳이 아무 데도 남지 않는다.
+  → 기본 매핑 규칙에 따라 영속 대상이 되고, cached_id 컬럼이 없으니 validate 실패가 기대값이다.
+
+  이것이 "metadata-complete는 3관문을 우회하지 못한다"는 주장의 핵심이다.
+-->
+<entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence/orm
+                                     https://jakarta.ee/xml/ns/persistence/orm/orm_3_1.xsd"
+                 version="3.1">
+
+    <entity class="lab.jpa.metacomplete.Order" access="FIELD" metadata-complete="true">
+        <table name="orders"/>
+        <attributes>
+            <id name="id"/>
+            <basic name="userId">
+                <column name="user_id" nullable="false"/>
+            </basic>
+        </attributes>
+    </entity>
+
+</entity-mappings>
